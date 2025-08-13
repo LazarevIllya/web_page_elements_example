@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Визуальный гид по элементам сайтов</title>
+    <style>
+        /* CSS переменные для тем */
+        :root {
+            --bg-primary: #f5f7fa;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f8f9fa;
+            --bg-header: #2c3e50;
+            --bg-footer: #34495e;
+            --bg-card: #f8f9fa;
+            --bg-form: #f0f8ff;
+            --bg-banner: #ffefd5;
+            --bg-modal: rgba(0,0,0,0.5);
+            --text-primary: #333333;
+            --text-secondary: #ffffff;
+            --text-tertiary: #7f8c8d;
+            --text-link: #3498db;
+            --text-hover: #2980b9;
+            --border-primary: #ddd;
+            --border-secondary: #b3d9ff;
+            --border-banner: #e67e22;
+            --shadow: 0 2px 10px rgba(0,0,0,0.05);
+            --accent: #3498db;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #e67e22;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2c2c2c;
+            --bg-tertiary: #333333;
+            --bg-header: #1a1a1a;
+            --bg-footer: #2c3e50;
+            --bg-card: #333333;
+            --bg-form: #2c3e50;
+            --bg-banner: #3e2723;
+            --bg-modal: rgba(0,0,0,0.8);
+            --text-primary: #e0e0e0;
+            --text-secondary: #ffffff;
+            --text-tertiary: #b0b0b0;
+            --text-link: #5dade2;
+            --text-hover: #3498db;
+            --border-primary: #444444;
+            --border-secondary: #34495e;
+            --border-banner: #d35400;
+            --shadow: 0 2px 10px rgba(0,0,0,0.3);
+            --accent: #3498db;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #e67e22;
+        }
+
+        /* Базовые стили */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Хедер (Шапка) */
+        .header {
+            background-color: var(--bg-header);
+            color: var(--text-secondary);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        /* Верхнее меню */
+        .top-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .top-menu li {
+            margin-left: 20px;
+        }
+        
+        .top-menu a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-menu a:hover {
+            background-color: var(--bg-tertiary);
+        }
+        
+        /* Переключатель темы */
+        .theme-switcher {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 24px;
+            padding: 5px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .theme-switcher:hover {
+            background-color: var(--bg-tertiary);
+            transform: rotate(180deg);
+        }
+        
+        /* Основной контент */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .content-container {
+            flex: 1;
+        }
+        
+        .main-content {
+            display: flex;
+            margin: 20px 0;
+            gap: 20px;
+        }
+        
+        .content-area {
+            flex: 3;
+            background-color: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Сайдбар (Боковая панель) */
+        .sidebar {
+            flex: 1;
+            background-color: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+        
+        /* Заголовки */
+        h1 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--accent);
+            margin: 25px 0 15px;
+            font-size: 22px;
+        }
+        
+        h3 {
+            color: var(--danger);
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+        
+        /* Параграф */
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        /* Изображение */
+        .image-demo {
+            width: 100%;
+            max-width: 400px;
+            height: 200px;
+            background-color: var(--bg-tertiary);
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        /* Карточки */
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        
+        /* Баннер */
+        .banner {
+            background-color: var(--bg-banner);
+            border: 2px dashed var(--border-banner);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin: 25px 0;
+            color: var(--warning);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .banner:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Форма */
+        .form-demo {
+            background-color: var(--bg-form);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid var(--border-secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input[type="text"], input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-primary);
+            border-radius: 4px;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        input[type="text"]:focus, input[type="email"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        /* Переключатели */
+        .switches {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: var(--bg-tertiary);
+            border-radius: 8px;
+        }
+        
+        .switch-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .switch-item label {
+            margin-left: 10px;
+            margin-bottom: 0;
+        }
+        
+        /* Кнопки */
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-secondary);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--text-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: var(--text-secondary);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--text-secondary);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Ссылки */
+        .link-demo {
+            margin: 20px 0;
+        }
+        
+        .link-demo a {
+            color: var(--text-link);
+            text-decoration: none;
+            margin-right: 15px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .link-demo a::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--text-link);
+            transition: width 0.3s ease;
+        }
+        
+        .link-demo a:hover {
+            color: var(--text-hover);
+        }
+        
+        .link-demo a:hover::after {
+            width: 100%;
+        }
+        
+        /* Хлебные крошки */
+        .breadcrumbs {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: var(--bg-tertiary);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .breadcrumbs a {
+            color: var(--text-link);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .breadcrumbs a:hover {
+            color: var(--text-hover);
+        }
+        
+        .breadcrumbs span {
+            color: var(--text-tertiary);
+        }
+        
+        /* Разделитель */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border-primary), transparent);
+            margin: 25px 0;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-modal);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: var(--bg-secondary);
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-tertiary);
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .close-modal:hover {
+            color: var(--text-primary);
+            transform: rotate(90deg);
+        }
+        
+        /* Боковое меню */
+        .sidebar-menu {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+            padding: 8px 10px;
+            background-color: var(--bg-tertiary);
+            border-radius: 4px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        
+        .sidebar-menu li:hover {
+            background-color: var(--bg-card);
+            transform: translateX(5px);
+        }
+        
+        .sidebar-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-menu a:hover {
+            color: var(--accent);
+        }
+        
+        /* Иконки в контенте */
+        .icons-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+        
+        .icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--bg-tertiary);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .icon-item:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-card);
+        }
+        
+        .icon-item p {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        
+        /* Футер (Подвал) */
+        .footer {
+            background-color: var(--bg-footer);
+            color: var(--text-secondary);
+            padding: 40px 0 20px;
+            margin-top: 30px;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+            padding: 0 15px;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 18px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .footer-section ul li:hover {
+            transform: translateX(5px);
+        }
+        
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+        
+        .footer-section a:hover {
+            color: var(--text-secondary);
+        }
+        
+        .footer-contact {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .footer-contact .icon {
+            margin-right: 10px;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+        
+        .footer-contact-text {
+            flex: 1;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-icons .icon {
+            margin-right: 0;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .social-icons .icon:hover {
+            transform: scale(1.2);
+            color: var(--accent);
+        }
+        
+        .footer-bottom {
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .copyright {
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+        
+        /* Иконки */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        /* Анимированная иконка поиска */
+        .icon-search {
+            position: relative;
+            overflow: visible;
+        }
+        
+        .icon-search svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-search .search-circle {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-dasharray: 30;
+            stroke-dashoffset: 30;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .icon-search .search-line {
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linecap: round;
+            transform-origin: 18px 18px;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-search:hover .search-circle {
+            stroke-dashoffset: 0;
+        }
+        
+        .icon-search:hover .search-line {
+            transform: rotate(45deg);
+        }
+        
+        /* Анимированная иконка пользователя */
+        .icon-user {
+            position: relative;
+        }
+        
+        .icon-user svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-user .user-head {
+            fill: var(--accent);
+            transform-origin: 12px 8px;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-user .user-body {
+            fill: var(--accent);
+            transform-origin: 12px 20px;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-user:hover .user-head {
+            transform: translateY(-2px);
+        }
+        
+        .icon-user:hover .user-body {
+            transform: scale(1.1);
+        }
+        
+        /* Анимированная иконка корзины */
+        .icon-cart {
+            position: relative;
+        }
+        
+        .icon-cart svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-cart .cart-body {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            stroke-linejoin: round;
+        }
+        
+        .icon-cart .cart-wheel {
+            fill: var(--accent);
+            transform-origin: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-cart:hover .cart-wheel {
+            transform: rotate(360deg);
+        }
+        
+        /* Анимированная иконка дома */
+        .icon-home {
+            position: relative;
+        }
+        
+        .icon-home svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-home .home-roof {
+            fill: var(--accent);
+            transform-origin: 12px 8px;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-home .home-base {
+            fill: var(--accent);
+            transform-origin: 12px 20px;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-home:hover .home-roof {
+            transform: translateY(-2px);
+        }
+        
+        .icon-home:hover .home-base {
+            transform: scale(1.05);
+        }
+        
+        /* Анимированная иконка почты */
+        .icon-envelope {
+            position: relative;
+        }
+        
+        .icon-envelope svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-envelope .envelope-base {
+            fill: var(--accent);
+        }
+        
+        .icon-envelope .envelope-top {
+            fill: none;
+            stroke: var(--bg-secondary);
+            stroke-width: 1.5;
+            stroke-dasharray: 20;
+            stroke-dashoffset: 20;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .icon-envelope:hover .envelope-top {
+            stroke-dashoffset: 0;
+        }
+        
+        /* Анимированная иконка телефона */
+        .icon-phone {
+            position: relative;
+        }
+        
+        .icon-phone svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-phone .phone-body {
+            fill: var(--accent);
+            transform-origin: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-phone .phone-button {
+            fill: var(--bg-secondary);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .icon-phone:hover .phone-body {
+            transform: scale(1.1);
+        }
+        
+        .icon-phone:hover .phone-button {
+            opacity: 1;
+        }
+        
+        /* Анимированная иконка Facebook */
+        .icon-facebook {
+            position: relative;
+        }
+        
+        .icon-facebook svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-facebook .facebook-bg {
+            fill: #4267B2;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-facebook .facebook-f {
+            fill: white;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-facebook:hover .facebook-bg {
+            transform: scale(1.1);
+        }
+        
+        .icon-facebook:hover .facebook-f {
+            transform: scale(0.9);
+        }
+        
+        /* Анимированная иконка Twitter */
+        .icon-twitter {
+            position: relative;
+        }
+        
+        .icon-twitter svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-twitter .twitter-bg {
+            fill: #1DA1F2;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-twitter .twitter-bird {
+            fill: white;
+            transform-origin: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-twitter:hover .twitter-bg {
+            transform: scale(1.1);
+        }
+        
+        .icon-twitter:hover .twitter-bird {
+            transform: translateX(2px) translateY(-2px);
+        }
+        
+        /* Анимированная иконка Instagram */
+        .icon-instagram {
+            position: relative;
+        }
+        
+        .icon-instagram svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .icon-instagram .instagram-bg {
+            fill: url(#instagram-gradient);
+            transition: transform 0.5s ease;
+        }
+        
+        .icon-instagram .instagram-outline {
+            fill: none;
+            stroke: white;
+            stroke-width: 1.5;
+            stroke-dasharray: 30;
+            stroke-dashoffset: 30;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .icon-instagram .instagram-dot {
+            fill: white;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .icon-instagram:hover .instagram-bg {
+            transform: scale(1.1);
+        }
+        
+        .icon-instagram:hover .instagram-outline {
+            stroke-dashoffset: 0;
+        }
+        
+        .icon-instagram:hover .instagram-dot {
+            opacity: 1;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .top-menu {
+                margin-top: 15px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .top-menu li {
+                margin: 0 10px 5px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-section {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер (Шапка) -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Логотип</div>
+                <nav>
+                    <ul class="top-menu">
+                        <li>
+                            <a href="#">
+                                <span class="icon icon-home">
+                                    <svg viewBox="0 0 24 24">
+                                        <path class="home-roof" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                        <path class="home-base" d="M12 3L2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+                                    </svg>
+                                </span>
+                                Верхнее меню: Главная
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="icon icon-search">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle class="search-circle" cx="10" cy="10" r="7"/>
+                                        <line class="search-line" x1="15" y1="15" x2="21" y2="21"/>
+                                    </svg>
+                                </span>
+                                Поиск
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="icon icon-user">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle class="user-head" cx="12" cy="8" r="5"/>
+                                        <path class="user-body" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    </svg>
+                                </span>
+                                Профиль
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span class="icon icon-cart">
+                                    <svg viewBox="0 0 24 24">
+                                        <path class="cart-body" d="M9 2L6 9H3l2 9h14l2-9h-3l-3-7H9zm0 2h6l2 5H7l2-5zM7 12h10l-1 5H8l-1-5z"/>
+                                        <circle class="cart-wheel" cx="8" cy="20" r="1"/>
+                                        <circle class="cart-wheel" cx="16" cy="20" r="1"/>
+                                    </svg>
+                                </span>
+                                Корзина
+                            </a>
+                        </li>
+                        <li>
+                            <button class="theme-switcher" id="themeToggle">🌙</button>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <div class="content-container">
+            <div class="container">
+                <!-- Хлебные крошки -->
+                <div class="breadcrumbs">
+                    <a href="#">Главная</a> / <a href="#">Категория</a> / <span>Текущая страница</span>
+                </div>
+
+                <div class="main-content">
+                    <!-- Основной контент -->
+                    <main class="content-area">
+                        <h1>Заголовок H1</h1>
+                        <p><strong>Параграф:</strong> Это основной текстовый контент страницы. Параграфы используются для представления основной информации, статей, описаний товаров и других текстовых материалов. Хорошо структурированные параграфы с достаточным количеством пробелов улучшают читаемость и восприятие информации.</p>
+                        
+                        <h2>Заголовок H2</h2>
+                        <p><strong>Параграф:</strong> Заголовки второго уровня используются для разделения контента на основные разделы. Они помогают структурировать информацию и улучшают навигацию по странице.</p>
+                        
+                        <h3>Заголовок H3</h3>
+                        <p><strong>Параграф:</strong> Заголовки третьего уровня используются для подразделов внутри разделов H2. Они создают более детальную структуру контента.</p>
+                        
+                        <h3>Изображения</h3>
+                        <div class="image-demo">
+                            Изображение
+                        </div>
+                        <p><strong>Параграф:</strong> Изображения используются для визуального представления информации, привлечения внимания и улучшения восприятия контента. Они могут быть фотографиями, иллюстрациями, графиками или иконками.</p>
+                        
+                        <h3>Иконки</h3>
+                        <p><strong>Параграф:</strong> Иконки - это маленькие графические символы, которые помогают быстро передать смысл или действие без слов. Они экономят место и делают интерфейс более понятным.</p>
+                        
+                        <div class="icons-container">
+                            <div class="icon-item">
+                                <span class="icon icon-home">
+                                    <svg viewBox="0 0 24 24">
+                                        <path class="home-roof" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                        <path class="home-base" d="M12 3L2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+                                    </svg>
+                                </span>
+                                <p>Иконка</p>
+                            </div>
+                            <div class="icon-item">
+                                <span class="icon icon-search">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle class="search-circle" cx="10" cy="10" r="7"/>
+                                        <line class="search-line" x1="15" y1="15" x2="21" y2="21"/>
+                                    </svg>
+                                </span>
+                                <p>Иконка</p>
+                            </div>
+                            <div class="icon-item">
+                                <span class="icon icon-user">
+                                    <svg viewBox="0 0 24 24">
+                                        <circle class="user-head" cx="12" cy="8" r="5"/>
+                                        <path class="user-body" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    </svg>
+                                </span>
+                                <p>Иконка</p>
+                            </div>
+                            <div class="icon-item">
+                                <span class="icon icon-cart">
+                                    <svg viewBox="0 0 24 24">
+                                        <path class="cart-body" d="M9 2L6 9H3l2 9h14l2-9h-3l-3-7H9zm0 2h6l2 5H7l2-5zM7 12h10l-1 5H8l-1-5z"/>
+                                        <circle class="cart-wheel" cx="8" cy="20" r="1"/>
+                                        <circle class="cart-wheel" cx="16" cy="20" r="1"/>
+                                    </svg>
+                                </span>
+                                <p>Иконка</p>
+                            </div>
+                            <div class="icon-item">
+                                <span class="icon icon-envelope">
+                                    <svg viewBox="0 0 24 24">
+                                        <rect class="envelope-base" x="2" y="4" width="20" height="16" rx="2"/>
+                                        <path class="envelope-top" d="M2 6l10 6 10-6"/>
+                                    </svg>
+                                </span>
+                                <p>Иконка</p>
+                            </div>
+                            <div class="icon-item">
+                                <span class="icon icon-phone">
+                                    <svg viewBox="0 0 24 24">
+                                        <path class="phone-body" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+                                        <circle class="phone-button" cx="12" cy="18" r="1"/>
+                                    </svg>
+                                </span>
+                                <p>Иконка</p>
+                            </div>
+                        </div>
+                        
+                        <h3>Карточки</h3>
+                        <div class="cards-container">
+                            <div class="card">
+                                <div class="card-title">Карточка</div>
+                                <p>Карточки объединяют связанную информацию в единый компактный блок. Часто используются для представления товаров, услуг, статей или других элементов каталога.</p>
+                            </div>
+                            <div class="card">
+                                <div class="card-title">Карточка</div>
+                                <p>Каждая карточка обычно содержит изображение, заголовок, краткое описание и кнопку для действия.</p>
+                            </div>
+                        </div>
+                        
+                        <h3>Баннер</h3>
+                        <div class="banner">
+                            Баннер
+                        </div>
+                        <p><strong>Параграф:</strong> Баннер - это крупный графический блок для привлечения внимания к акциям, специальным предложениям или важной информации.</p>
+                        
+                        <h3>Формы</h3>
+                        <div class="form-demo">
+                            <h4>Форма</h4>
+                            <div class="form-group">
+                                <label for="name">Имя:</label>
+                                <input type="text" id="name" placeholder="Введите ваше имя">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" placeholder="Введите ваш email">
+                            </div>
+                            <button class="btn btn-primary">Кнопка</button>
+                        </div>
+                        <p><strong>Параграф:</strong> Форма - это элемент для сбора данных от пользователя. Обычно содержит поля для ввода, переключатели и кнопку отправки.</p>
+                        
+                        <h3>Переключатели</h3>
+                        <div class="switches">
+                            <h4>Переключатели</h4>
+                            
+                            <div class="switch-item">
+                                <input type="checkbox" id="checkbox1">
+                                <label for="checkbox1">Чекбокс</label>
+                            </div>
+                            
+                            <div class="switch-item">
+                                <input type="radio" id="radio1" name="radio-group">
+                                <label for="radio1">Радиокнопка</label>
+                            </div>
+                            
+                            <div class="switch-item">
+                                <input type="radio" id="radio2" name="radio-group">
+                                <label for="radio2">Радиокнопка</label>
+                            </div>
+                        </div>
+                        <p><strong>Параграф:</strong> Переключатели - это элементы для выбора вариантов. Чекбокс позволяет выбрать несколько вариантов, а радиокнопка - только один.</p>
+                        
+                        <h3>Кнопки</h3>
+                        <div class="buttons-container">
+                            <button class="btn btn-primary">Кнопка</button>
+                            <button class="btn btn-success">Кнопка</button>
+                            <button class="btn btn-danger">Кнопка</button>
+                        </div>
+                        <p><strong>Параграф:</strong> Кнопки - это интерактивные элементы, которые запускают конкретные действия пользователя: отправка данных, покупка, открытие окна и т.д.</p>
+                        
+                        <h3>Ссылки</h3>
+                        <div class="link-demo">
+                            <a href="#">Ссылка</a>
+                            <a href="#">Ссылка</a>
+                            <a href="#">Ссылка</a>
+                        </div>
+                        <p><strong>Параграф:</strong> Ссылки - это элементы для навигации между страницами. Они могут быть текстовыми или графическими.</p>
+                        
+                        <!-- Разделитель -->
+                        <div class="divider"></div>
+                        
+                        <h3>Модальное окно</h3>
+                        <button class="btn btn-primary" id="openModal">Кнопка</button>
+                        <p><strong>Параграф:</strong> Модальное окно появляется поверх основного контента для отображения важной информации или форм.</p>
+                    </main>
+
+                    <!-- Сайдбар (Боковая панель) -->
+                    <aside class="sidebar">
+                        <h3>Боковое меню</h3>
+                        <ul class="sidebar-menu">
+                            <li>
+                                <a href="#">
+                                    <span class="icon icon-home">
+                                        <svg viewBox="0 0 24 24">
+                                            <path class="home-roof" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                            <path class="home-base" d="M12 3L2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+                                        </svg>
+                                    </span>
+                                    Раздел 1
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <span class="icon icon-user">
+                                        <svg viewBox="0 0 24 24">
+                                            <circle class="user-head" cx="12" cy="8" r="5"/>
+                                            <path class="user-body" d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                        </svg>
+                                    </span>
+                                    Раздел 2
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <span class="icon icon-envelope">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect class="envelope-base" x="2" y="4" width="20" height="16" rx="2"/>
+                                            <path class="envelope-top" d="M2 6l10 6 10-6"/>
+                                        </svg>
+                                    </span>
+                                    Раздел 3
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <span class="icon icon-phone">
+                                        <svg viewBox="0 0 24 24">
+                                            <path class="phone-body" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+                                            <circle class="phone-button" cx="12" cy="18" r="1"/>
+                                        </svg>
+                                    </span>
+                                    Раздел 4
+                                </a>
+                            </li>
+                        </ul>
+                        
+                        <h3>Дополнительная информация</h3>
+                        <p>Сайдбар содержит вспомогательные элементы: меню, виджеты, рекламу или дополнительную информацию, которая дополняет основной контент страницы.</p>
+                        
+                        <div class="form-demo">
+                            <h4>Форма подписки</h4>
+                            <div class="form-group">
+                                <input type="email" placeholder="Ваш email">
+                            </div>
+                            <button class="btn btn-success">Кнопка</button>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+        <!-- Футер (Подвал) -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>О компании</h3>
+                        <ul>
+                            <li><a href="#">О нас</a></li>
+                            <li><a href="#">Вакансии</a></li>
+                            <li><a href="#">Пресс-центр</a></li>
+                            <li><a href="#">Наши достижения</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Контакты</h3>
+                        <div class="footer-contact">
+                            <span class="icon icon-phone">
+                                <svg viewBox="0 0 24 24">
+                                    <path class="phone-body" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/>
+                                    <circle class="phone-button" cx="12" cy="18" r="1"/>
+                                </svg>
+                            </span>
+                            <div class="footer-contact-text">
+                                +1 (555) 123-45-67
+                            </div>
+                        </div>
+                        <div class="footer-contact">
+                            <span class="icon icon-envelope">
+                                <svg viewBox="0 0 24 24">
+                                    <rect class="envelope-base" x="2" y="4" width="20" height="16" rx="2"/>
+                                    <path class="envelope-top" d="M2 6l10 6 10-6"/>
+                                </svg>
+                            </span>
+                            <div class="footer-contact-text">
+                                contact@example.com
+                            </div>
+                        </div>
+                        <div class="footer-contact">
+                            <span class="icon icon-home">
+                                <svg viewBox="0 0 24 24">
+                                    <path class="home-roof" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                                    <path class="home-base" d="M12 3L2 12h3v8h5v-6h4v6h5v-8h3L12 3z"/>
+                                </svg>
+                            </span>
+                            <div class="footer-contact-text">
+                                123 Example Street, Suite 100<br>
+                                San Francisco, CA 94107, USA
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Полезные ссылки</h3>
+                        <ul>
+                            <li><a href="#">Доставка</a></li>
+                            <li><a href="#">Оплата</a></li>
+                            <li><a href="#">Возврат</a></li>
+                            <li><a href="#">Пользовательское соглашение</a></li>
+                            <li><a href="#">Политика конфиденциальности</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Социальные сети</h3>
+                        <p>Подписывайтесь на нас в социальных сетях</p>
+                        <div class="social-icons">
+                            <span class="icon icon-facebook">
+                                <svg viewBox="0 0 24 24">
+                                    <rect class="facebook-bg" x="2" y="2" width="20" height="20" rx="3"/>
+                                    <path class="facebook-f" d="M13 7h-2v4H9v2h2v4h2v-4h2l1-2h-3V7z"/>
+                                </svg>
+                            </span>
+                            <span class="icon icon-twitter">
+                                <svg viewBox="0 0 24 24">
+                                    <circle class="twitter-bg" cx="12" cy="12" r="10"/>
+                                    <path class="twitter-bird" d="M16 8c-.5.3-1 .5-1.5.6.5-.3 1-.8 1.2-1.4-.5.3-1 .5-1.6.6-.5-.5-1.2-.8-2-.8-1.5 0-2.8 1.2-2.8 2.8 0 .2 0 .4.1.7-2.3-.1-4.4-1.2-5.8-2.9-.2.4-.4.8-.4 1.3 0 1 .5 1.8 1.2 2.3-.5 0-.9-.1-1.3-.4v.1c0 1.3.9 2.4 2.1 2.6-.2.1-.5.1-.7.1-.2 0-.4 0-.5-.1.4 1.1 1.3 1.9 2.5 1.9-.9.7-2.1 1.1-3.3 1.1-.2 0-.4 0-.7 0 1.2.8 2.6 1.2 4.1 1.2 4.9 0 7.6-4.1 7.6-7.6v-.3c.5-.4 1-.9 1.3-1.4z"/>
+                                </svg>
+                            </span>
+                            <span class="icon icon-instagram">
+                                <svg viewBox="0 0 24 24">
+                                    <defs>
+                                        <linearGradient id="instagram-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#833AB4"/>
+                                            <stop offset="50%" stop-color="#E1306C"/>
+                                            <stop offset="100%" stop-color="#F77737"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect class="instagram-bg" x="2" y="2" width="20" height="20" rx="5" fill="url(#instagram-gradient)"/>
+                                    <rect class="instagram-outline" x="6" y="6" width="12" height="12" rx="2"/>
+                                    <circle class="instagram-dot" cx="18" cy="6" r="1"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="copyright">
+                        &copy; 2023 Example Company. All rights reserved.
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>Модальное окно</h2>
+            <p>Это всплывающее окно, которое появляется поверх основного контента страницы. Оно используется для отображения важной информации, форм подтверждения или дополнительных деталей.</p>
+            <p>Модальные окна обычно затемняют фон и требуют от пользователя взаимодействия (например, закрытия окна) перед возвратом к основному контенту.</p>
+            <button class="btn btn-primary" id="modalButton">Кнопка</button>
+        </div>
+    </div>
+
+    <script>
+        // Скрипт для работы модального окна
+        const modal = document.getElementById('modal');
+        const openModalBtn = document.getElementById('openModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalButton = document.getElementById('modalButton');
+        
+        openModalBtn.addEventListener('click', () => {
+            modal.style.display = 'flex';
+        });
+        
+        closeModalBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+        
+        modalButton.addEventListener('click', () => {
+            alert('Вы нажали кнопку внутри модального окна!');
+            modal.style.display = 'none';
+        });
+        
+        // Закрытие модального окна при клике вне его
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Скрипт для переключения темы
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Проверяем сохраненную тему или предпочтения системы
+        const currentTheme = localStorage.getItem('theme') || 
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        // Устанавливаем текущую тему
+        if (currentTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+        
+        // Обработчик переключения темы
+        themeToggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
